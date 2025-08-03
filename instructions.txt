@@ -1,0 +1,49 @@
+# Start Hadoop 
+    > start-dfs.sh     //To start the hdfs
+    > hdfs --daemon start namenode     //To start the namenode manually
+# Start hiveserver2
+    > hive --service hiceserver2
+# to execute any job on Hadoop -> start yarn
+    > start-yarn.sh
+
+
+// go to kafka folder on your system
+# Start zookeeper
+    > bin/zookeeper-server-start.sh config/zookeeper.properties
+# start kafka
+    > bin/kafka-server-start.sh config/server.properties
+
+
+# created the kafka topic user_interactions
+    > bin/kafka-topics.sh --create --topic user_interactions --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+
+# open beeline/hive
+    -- go to another terminal
+
+    -- command for hive:
+        > hive
+    
+    -- or open beeline using command : 
+        > hive --service metastore     //(start ThriftService first if not started)
+        > beeline -u jdbc:hive2://localhost:10000/default -n $USER
+        (this will land you into default database , change the db and proceed with work)
+
+
+# Inside beeline
+    
+    // create db
+    > CREATE DATABASE big_data_project;
+
+    // create table user_interactions
+    CREATE TABLE user_interactions(
+        user_id STRING,
+        conversation_id STRING,
+        input_text STRING,
+        detected_emotion STRING,
+        mood_score INT,
+        generated_response STRING,
+        interaction_timestamp TIMESTAMP
+    )PARTITIONED BY(interaction_date DATE)
+    STORED AS PARQUET;
+
+
