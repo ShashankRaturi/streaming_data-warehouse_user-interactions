@@ -5,29 +5,27 @@ import matplotlib.pyplot as plt
 from kafka import KafkaProducer
 import json
 from datetime import datetime
-from datetime import timedelta
 import uuid
-import extra_streamlit_components as stx
+from streamlit_local_storage import LocalStorage
 
 
+# ID management
 
-# get the instance of cookie manager 
-cookies = stx.CookieManager()
-user_id = cookies.get(cookie="user_id")  # get user_id from cookies
+# initialize local storage object
+local_storage = LocalStorage()
 
-if not user_id: # if user_id does not exist , then this is new user
+# Handling Persistent USER ID using URL parameters
+user_id = local_storage.getItem("user_id")
 
-    # generate new unique id
+if not user_id:
+    # no user_id in local storage => this is a new user
     user_id = str(uuid.uuid4())
+    # set the user_id in local storage for Persistance , so that same user can be recognised , even in new conversation or on any other day as well
+    local_storage.setItem('user_id' , user_id)
 
-    # set the cookie in the browser
-    cookies.set('user_id', user_id, expires_at=datetime.now() + timedelta(days=365)) # expires after 1 year from the moment it gets generated
-    st.info("Welcome! We've assigned you a unique user ID for our analytics.")
-
+# handling session specific conversation id
 if "conversation_id" not in st.session_state:
     st.session_state.conversation_id = str(uuid.uuid4()) # Create a new ID for a new conversation
-
-
 
 
 # Initialize kafka producer
