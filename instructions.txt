@@ -2,7 +2,7 @@
     > start-dfs.sh     //To start the hdfs
     > hdfs --daemon start namenode     //To start the namenode manually
 # Start hiveserver2
-    > hive --service hiceserver2
+    > hive --service hiveserver2
 # to execute any job on Hadoop -> start yarn
     > start-yarn.sh
 
